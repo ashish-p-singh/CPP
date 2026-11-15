@@ -8,6 +8,9 @@ class Node{
         this->data=data;
         this->next=NULL;
     }
+    ~Node(){
+        cout<<"Memory is free";
+    }
 };
 void InsertatHead(Node* &head,int data){
     Node* temp=new Node(data);
@@ -37,6 +40,32 @@ void InsertatTail(Node *&tail,int data){
     Node* temp=new Node(data);
     tail->next=temp;
     tail=tail->next;
+}
+void deletenode(int pos,Node *&head,Node *&tail){
+    if (pos==1){
+        Node *temp=head;
+        head=head->next;
+        temp->next=NULL;
+        delete temp;
+        return;
+    } 
+    Node *prev=NULL;
+    Node *cur=head;
+    int cnt=1;
+    while(cnt<pos){
+        prev=cur;
+        cur=cur->next;
+        cnt++;
+    }
+    prev->next=cur->next;
+    if(cur->next==nullptr){
+        tail=prev;
+    }
+    cur->next=NULL;
+    delete cur;
+}
+void del(int data,Node *&head,Node *&tail){
+    
 }
 void print(Node *&head){
     Node *temp=head;
