@@ -10,8 +10,8 @@ class Node{
     }
 };
 class Stack{
-    public:
     Node *top=NULL;
+    public:
     void push(int val){
         Node *temp=new Node(val);
         temp->next=top;
